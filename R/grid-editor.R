@@ -3,6 +3,9 @@
 #'
 #' @description Allow to edit content of columns with different inputs,
 #'  then retrieve value server-side in shiny application with `input$<outputId>_data`.
+#'  Use `attr(input$<outputId>_data, "event")` to know if data comes from the
+#'  initialization of the grid (`"init"`) or from an edition by the user (`"edit"`),
+#'  see section *Special inputs* in [renderDatagrid()].
 #'
 #' @param grid A table created with [datagrid()].
 #' @param column Column for which to activate the editable content.
@@ -32,7 +35,7 @@ grid_editor <- function(grid,
   type <- match.arg(type)
   if (identical(type, "number")) {
     type <- "text"
-    validation$type <- "number"
+    validation$dataType <- "number"
   }
   grid$x$dataAsInput <- TRUE
   if (length(validation) < 1) {
@@ -40,7 +43,7 @@ grid_editor <- function(grid,
   } else {
     grid$x$validationInput <- TRUE
   }
-  if (type %in% c("checkbox", "select", "radio") & is.null(choices))
+  if (type %in% c("checkbox", "select", "radio") && is.null(choices))
     stop("grid_editor: choices must be specified for checkbox, select and radio types", call. = FALSE)
   if (type %in% c("text", "password")) {
     grid_columns(
@@ -105,7 +108,7 @@ grid_editor_opts <- function(grid,
                              session = shiny::getDefaultReactiveDomain()) {
   check_grid(grid, "grid_editor_opts")
   grid$x$options$editingEvent <- match.arg(editingEvent)
-  if (!is.null(session))
+  if (!is.null(session) && !is.null(actionButtonId))
     actionButtonId <- session$ns(actionButtonId)
   grid$x$updateEditOnClick <- actionButtonId
   return(grid)
@@ -125,9 +128,6 @@ grid_editor_opts <- function(grid,
 #' @param regExp A regular expression to validate content.
 #' @param unique If set to \code{TRUE}, check the uniqueness on the data of the column.
 #' @param jsfun A \code{JS} function to validate content.
-#'
-#' @return A `datagrid` htmlwidget.
-#' @export
 #'
 #' @importFrom htmlwidgets JS
 #'
@@ -183,7 +183,7 @@ grid_editor_date <- function(grid,
                              timepicker = c("none", "tab", "normal"),
                              weekStartDay = NULL,
                              language = NULL) {
-  check_grid(grid, "grid_editor")
+  check_grid(grid, "grid_editor_date")
   type <- match.arg(type)
   timepicker <- match.arg(timepicker)
   options <- dropNulls(list(format = format, language = language, weekStartDay = weekStartDay))

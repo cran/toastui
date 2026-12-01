@@ -1,3 +1,21 @@
+# toastui 0.4.1
+
+* Added proxy method `editor_proxy_reset()` to reset an editor.
+* `input$<outputId>_data` / `input$<outputId>_data_filtered` (`datagrid()`, `grid_editor()`) now have an attribute `"event"` indicating what triggered the update: `"init"`, `"edit"`, `"sort"`, `"filter"`, `"drop"` or `"proxy-*"`.
+* `input$<outputId>_data` / `input$<outputId>_data_filtered` (`datagrid()`) and row selection (`grid_selection_row()`): columns are now converted back to their original type, values like `"01200"` or `"T"` in character columns are no longer modified. Missing values no longer cause an error in row selection.
+* `grid_editor_opts()`: fixed `actionButtonId` (JavaScript error when clicking the button) and fixed editing inputs not updated when used in a Shiny module without `actionButtonId`.
+* `grid_editor(type = "number")`: numeric validation is now applied.
+* `datagrid(contextmenu = list(...))`: custom context menu is now used.
+* `grid_summary()`: `digits` is now used when several columns are provided, labels containing quotes no longer break the summary.
+* `grid_selection_row()`: fixed `rowHeaders` when already defined.
+* `grid_style_column()`: avoid creating CSS classes for non-existent combinations of values.
+* Generating CSS classes no longer modifies the random seed (`.Random.seed`).
+* `grid_col_button()`: cell values used as labels are now inserted as text and not as HTML.
+* `grid_format()` / `grid_sparkline()`: rows added with `grid_proxy_add_row()` no longer display `undefined`.
+* `editor()`: fixed error in non-Shiny context, editor is now properly destroyed when re-rendered and initial value is sent to Shiny.
+* Datagrid styles are no longer duplicated in the page each time the grid is re-rendered.
+
+
 # toastui 0.4.0
 
 * New htmlwidget `editor()`, a Markdown WYSIWYG Editor (https://ui.toast.com/tui-editor).
@@ -9,7 +27,7 @@
 
 * Updated `cal_props()` example.
 * Turn off `usageStatistics` option for `datagrid()` and `chart()` (same as for `calendar()`).
-* `datagridOutput()` / `renderDatagrid()` fixed a bug causing table to have a css class `recalculating` added to the outpput element.
+* `datagridOutput()` / `renderDatagrid()` fixed a bug causing table to have a css class `recalculating` added to the output element.
 
 
 

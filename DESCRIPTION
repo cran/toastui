@@ -1,10 +1,10 @@
 Package: toastui
-Title: Interactive Tables, Calendars and Charts for the Web
-Version: 0.4.0
+Title: Interactive Tables, Calendars, Charts and Editor for the Web
+Version: 0.4.1
 Authors@R: c(
   person("Victor", "Perrier", email = "victor.perrier@dreamrs.fr", role = c("aut", "cre", "cph")),
   person("Fanny", "Meyer", role = "aut"),
-  person("NHN FE Development Lab", role = "cph", comment = "tui-grid, tui-calendar, tui-chart libraries"))
+  person("NHN FE Development Lab", role = "cph", comment = "tui-grid, tui-calendar, tui-chart, tui-editor libraries"))
 Description: Create interactive tables, calendars, charts and markdown WYSIWYG editor with 'TOAST UI' <https://ui.toast.com/> libraries to
   integrate in 'shiny' applications or 'rmarkdown' 'HTML' documents.
 License: MIT + file LICENSE
@@ -12,18 +12,18 @@ Encoding: UTF-8
 LazyData: true
 Depends: R (>= 2.10)
 Imports: utils, htmlwidgets, htmltools, magrittr, phosphoricons, rlang,
-        shiny (>= 1.1.0), shinyWidgets
+        shiny (>= 1.1.0), shinyWidgets, stats
 Suggests: apexcharter, bslib, knitr, rmarkdown, scales, tinytest
 VignetteBuilder: knitr
-RoxygenNote: 7.3.2
 URL: https://dreamrs.github.io/toastui/
 BugReports: https://github.com/dreamRs/toastui/issues
+Config/roxygen2/version: 8.1.1
 NeedsCompilation: no
-Packaged: 2025-04-03 07:29:27 UTC; perri
+Packaged: 2026-12-01 09:09:15 UTC; perri
 Author: Victor Perrier [aut, cre, cph],
   Fanny Meyer [aut],
-  NHN FE Development Lab [cph] (tui-grid, tui-calendar, tui-chart
-    libraries)
+  NHN FE Development Lab [cph] (tui-grid, tui-calendar, tui-chart,
+    tui-editor libraries)
 Maintainer: Victor Perrier <victor.perrier@dreamrs.fr>
 Repository: CRAN
-Date/Publication: 2025-04-03 08:10:02 UTC
+Date/Publication: 2026-12-01 09:30:02 UTC
